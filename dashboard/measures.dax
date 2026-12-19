@@ -1,0 +1,22 @@
+// Create each measure separately in Power BI Desktop on the Rides table.
+Total Rides = COUNTROWS(Rides)
+
+Member Rides = CALCULATE([Total Rides], Rides[member_casual] = "member")
+
+Casual Rides = CALCULATE([Total Rides], Rides[member_casual] = "casual")
+
+Avg Ride Duration (min) = AVERAGE(Rides[ride_duration_minutes])
+
+// Calculated columns (New column)
+Bike Type =
+SWITCH(Rides[rideable_type],
+    "electric_bike", "Electric Bike",
+    "classic_bike", "Classic Bike",
+    Rides[rideable_type])
+
+Season Order =
+SWITCH(TRUE(),
+    Rides[ride_month] IN {3,4,5}, 1,
+    Rides[ride_month] IN {6,7,8}, 2,
+    Rides[ride_month] IN {9,10,11}, 3,
+    Rides[ride_month] IN {12,1,2}, 4)
