@@ -8,9 +8,11 @@
 
 ## Executive overview
 
-![Power BI dashboard filtered to August electric bike rides](screenshots/august-electric.webp)
+![Power BI overview of 5,400,037 trips across all months and bike types](screenshots/executive-overview.webp)
 
-**Filter test · August, electric bikes.** Casual trips account for 42.36% of the 486,329 matching trips. The full dashboard sample includes 5,400,037 trips (35.48% casual) after duration screening. The raw import includes 5,552,994 trips (36.01% casual). Each row represents one trip. Rider counts and membership conversions are unavailable.
+Members accounted for 64.52% of trips and casual riders for 35.48%. The average ride lasted 14.92 minutes. Duration screening retained 5,400,037 of the 5,552,994 imported trips. Each row represents one trip. Unique rider counts and membership conversions are unavailable.
+
+[View the August electric bike filter test](screenshots/august-electric.webp) · Casual riders made 42.36% of the 486,329 matching trips.
 
 ## Findings from the 2025 import
 
