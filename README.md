@@ -6,6 +6,21 @@
 
 [Read the executive report](reports/Divvy-2025.pdf) · [Explore the SQL](sql/) · [Rebuild the dashboard](dashboard/README.md)
 
+## Power BI Dashboard
+
+An interactive three-page Power BI report exploring
+rider behavior, seasonal trends and station performance.
+
+- Executive Overview
+- Rider Behavior
+- Station & Route Analysis
+
+[📊 Download Power BI Template (.pbit)](https://github.com/sumytsuki/divvy-bike-share-analysis/raw/refs/heads/main/dashboard/Divvy_Bike_Analysis.pbit)
+
+> The template includes dashboard layouts, DAX measures
+> and data model definitions. A PostgreSQL connection
+> is required to load the underlying data.
+
 ## Executive overview
 
 ![Power BI overview of 5,400,037 trips across all months and bike types](screenshots/executive-overview.webp)
