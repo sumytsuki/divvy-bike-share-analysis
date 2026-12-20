@@ -20,3 +20,35 @@ SWITCH(TRUE(),
     Rides[ride_month] IN {6,7,8}, 2,
     Rides[ride_month] IN {9,10,11}, 3,
     Rides[ride_month] IN {12,1,2}, 4)
+
+// New column. Keep incomplete endpoint pairs blank.
+Route =
+IF(NOT ISBLANK(Rides[start_station_name]) && NOT ISBLANK(Rides[end_station_name]),
+    Rides[start_station_name] & " → " & Rides[end_station_name], BLANK())
+
+// New measures. Format shares and rates as percentages with two decimals.
+Median Ride Duration (min) = MEDIAN(Rides[ride_duration_minutes])
+
+Weekend Ride Share =
+DIVIDE(CALCULATE([Total Rides], KEEPFILTERS(Rides[day_type] = "Weekend")), [Total Rides])
+
+Avg Daily Rides = DIVIDE([Total Rides], DISTINCTCOUNT(Rides[ride_date]))
+
+Total Start Stations = DISTINCTCOUNTNOBLANK(Rides[start_station_name])
+
+Total End Stations = DISTINCTCOUNTNOBLANK(Rides[end_station_name])
+
+Missing Start Station Rate =
+DIVIDE(CALCULATE([Total Rides], KEEPFILTERS(ISBLANK(Rides[start_station_name]))), [Total Rides])
+
+Round Trip Rate =
+VAR ValidRides = FILTER(Rides, NOT ISBLANK(Rides[start_station_name]) &&
+                                NOT ISBLANK(Rides[end_station_name]))
+VAR RoundTrips = FILTER(ValidRides, Rides[start_station_name] = Rides[end_station_name])
+RETURN DIVIDE(COUNTROWS(RoundTrips), COUNTROWS(ValidRides))
+
+Named Station Rides =
+CALCULATE([Total Rides], KEEPFILTERS(NOT ISBLANK(Rides[start_station_name])))
+
+Valid Route Rides =
+CALCULATE([Total Rides], KEEPFILTERS(NOT ISBLANK(Rides[Route])))
